@@ -1,0 +1,99 @@
+/*
+ * Styles for <RentalDates>. Theme them by setting --rental-dates-surface, -ink, -muted, -line and -radius
+ * on any ancestor.
+ * The fields keep a 16 px font size: iOS Safari zooms the page into any field set smaller.
+ */
+.rental-dates-field {
+  display: grid;
+  gap: 0.2rem;
+  align-content: start;
+  flex: 1 1 10.5rem;
+  min-inline-size: 0;
+}
+
+.rental-dates-label {
+  font-size: 0.875rem;
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.rental-dates-control {
+  position: relative;
+  display: block;
+  min-inline-size: 0;
+}
+
+.rental-dates-input {
+  display: block;
+  box-sizing: border-box;
+  inline-size: 100%;
+  min-block-size: 2.75rem;
+  padding: 0.5rem 2.5rem 0.5rem 0.75rem;
+  background: var(--rental-dates-surface, #fff);
+  color: var(--rental-dates-ink, #1a1c20);
+  border: 1px solid var(--rental-dates-line, #d4d7dd);
+  border-radius: var(--rental-dates-radius, 0.45rem);
+  font: inherit;
+  font-size: 1rem;
+  text-align: start;
+  appearance: none;
+  -webkit-appearance: none;
+  cursor: pointer;
+}
+
+.rental-dates-input::-webkit-date-and-time-value {
+  text-align: start;
+}
+
+.rental-dates-input::-webkit-calendar-picker-indicator {
+  display: none;
+}
+
+/* At rest, after hydration: hide the native text and show the words instead. */
+.rental-dates-field[data-ready]:not(:focus-within) .rental-dates-input {
+  color: transparent;
+}
+
+.rental-dates-text {
+  position: absolute;
+  inset-block: 0;
+  inset-inline: calc(0.75rem + 1px) 2.5rem;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  font-size: 1rem;
+  color: var(--rental-dates-ink, #1a1c20);
+  pointer-events: none;
+}
+
+/* Without JavaScript the plain native field shows its own text. */
+.rental-dates-field:not([data-ready]) .rental-dates-text {
+  display: none;
+}
+
+/* While focused the native text is shown for typing. */
+.rental-dates-field[data-ready]:focus-within .rental-dates-text {
+  visibility: hidden;
+}
+
+.rental-dates-field[data-empty] .rental-dates-text {
+  color: var(--rental-dates-muted, #545b66);
+}
+
+.rental-dates-icon {
+  position: absolute;
+  inset-block-start: 50%;
+  inset-inline-end: 0.85rem;
+  inline-size: 1.15rem;
+  block-size: 1.15rem;
+  translate: 0 -50%;
+  color: var(--rental-dates-muted, #545b66);
+  pointer-events: none;
+}
+
+.rental-dates-input:focus-visible {
+  outline: 2px solid var(--rental-dates-ink, #1a1c20);
+  outline-offset: 2px;
+}
